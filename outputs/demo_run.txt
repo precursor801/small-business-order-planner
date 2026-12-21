@@ -1,0 +1,61 @@
+======================================================================================
+SMALL BUSINESS ORDER PLANNER  |  BAXU2113 Track A (UN SDG 1: No Poverty)
+Greedy Job Sequencing with Deadlines  +  Dynamic Programming Binomial Coefficient
+======================================================================================
+Dataset      : data/demo_orders.csv (15 wholesale orders)
+Cooperative  : n = 8 cross-trained members | k = 6 required/shift | p = 0.85 reliability
+
+1. ACCEPTED ORDER SCHEDULE (Greedy Job Sequencing with Deadlines)
++-------+----------+------------------------+----------------------------+---------+-------------+
+| Slot  | Order ID | Buyer                  | Product                    | Due Day | Profit (RM) |
++-------+----------+------------------------+----------------------------+---------+-------------+
+| Day 1 | ORD-006  | Selera Bandar Catering | Serunding Beef Pack (45x)  |       1 |      900.00 |
+| Day 2 | ORD-012  | Kafe Botanika          | Keropok Lekor Pack (90x)   |       2 |      840.00 |
+| Day 3 | ORD-013  | Suri Event Catering    | Honey Ginger Tea (70x)     |       4 |      430.00 |
+| Day 4 | ORD-014  | EcoGrocer Hang Tuah    | Wholemeal Loaf Batch (60x) |       4 |      900.00 |
+| Day 5 | ORD-010  | Hotel Seri Pahlawan    | Coconut Tart Tin (35x)     |       5 |      920.00 |
+| Day 6 | ORD-005  | Bistro Ayer Keroh      | Dried Banana Chips (80x)   |       6 |      840.00 |
++-------+----------+------------------------+----------------------------+---------+-------------+
+Slots Used   : 6 / 6 (100.0% utilization)
+Planned Profit: RM 4,830.00
+
+Rejected Orders Summary (9 orders could not fit before deadline):
++----------+-----------------------+------------------------------+---------+--------------------+
+| Order ID | Buyer                 | Product                      | Due Day | Missed Profit (RM) |
++----------+-----------------------+------------------------------+---------+--------------------+
+| ORD-011  | Maju Mart Bukit Baru  | Peanut Butter Jar (50x)      |       1 |             860.00 |
+| ORD-002  | Pasar Segar Melaka    | Pandan Kaya Jars (60x)       |       1 |             500.00 |
+| ORD-009  | Warung Roti Pagi      | Spiced Coffee Sachet (100x)  |       2 |             440.00 |
+| ORD-003  | Kedai Runcit Harmoni  | Artisan Roti Bun Tray (100x) |       2 |             430.00 |
+| ORD-001  | Kopi Kampung Cafe     | Sambal Gift Pack (50x)       |       6 |             290.00 |
+| ORD-004  | Restoran Dapur Nyonya | Kuih Lapis Box (40x)         |       2 |             280.00 |
+| ORD-008  | Taman Fresh Grocer    | Frozen Karipap Box (120x)    |       1 |             260.00 |
+| ORD-007  | Kantin Kolej Jaya     | Gula Melaka Syrup (50x)      |       4 |             190.00 |
+| ORD-015  | Dapur Warisan Bakery  | Pineapple Jam Gift Set (40x) |       3 |             150.00 |
++----------+-----------------------+------------------------------+---------+--------------------+
+
+2. STAFFING RELIABILITY MODEL (DP Binomial Coefficient C(n, k))
+Valid Shift Teams C(8, 6)  = 28 combinations
+Delivery Reliability P(X >= 6) = 89.48% (probability at least 6 of 8 workers attend)
+
+3. RISK-ADJUSTED EXPECTED PROFIT SUMMARY
++----------------------------------------------------+
+|  Planned Profit (Greedy Schedule) : RM   4,830.00  |
+|  On-Time Delivery Probability     :     89.48%     |
+|  Risk-Adjusted Expected Profit    : RM   4,321.82  |
+|  Income at Risk (Understaffing)   : RM     508.18  |
++----------------------------------------------------+
+
+4. BACKUP WORKER COMPARISON TABLE (k = 6 required, p = 0.85, Planned = RM 4,830.00)
++----------+---------+---------+-------------+----------------------+---------------------+
+| Team (n) | Backups | C(n, k) | Reliability | Expected Profit (RM) | Profit at Risk (RM) |
++----------+---------+---------+-------------+----------------------+---------------------+
+|        6 |       0 |       1 |      37.71% |             1,821.63 |            3,008.37 |
+|        7 |       1 |       7 |      71.66% |             3,461.10 |            1,368.90 |
+|      8 * |       2 |      28 |      89.48% |             4,321.82 |              508.18 |
+|        9 |       3 |      84 |      96.61% |             4,666.11 |              163.89 |
+|       10 |       4 |     210 |      99.01% |             4,782.31 |               47.69 |
+|       11 |       5 |     462 |      99.73% |             4,817.17 |               12.83 |
+|       12 |       6 |     924 |      99.93% |             4,826.75 |                3.25 |
++----------+---------+---------+-------------+----------------------+---------------------+
+(* = current cooperative configuration)
