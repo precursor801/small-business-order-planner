@@ -17,6 +17,7 @@ Outputs:
 from __future__ import annotations
 
 import statistics
+import sys
 import time
 from pathlib import Path
 from typing import Callable
@@ -36,7 +37,11 @@ from binomial_dp import (
 from data_generator import ensure_demo_dataset, generate_orders, load_orders_csv
 from job_sequencing import schedule_orders
 
-BASE_DIR = Path(__file__).resolve().parent
+BASE_DIR = (
+    Path(sys.executable).resolve().parent
+    if getattr(sys, "frozen", False)
+    else Path(__file__).resolve().parent
+)
 DATA_DIR = BASE_DIR / "data"
 CSV_DIR = BASE_DIR / "outputs" / "csv"
 CHART_DIR = BASE_DIR / "outputs" / "charts"

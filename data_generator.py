@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import csv
 import random
+import sys
 from pathlib import Path
 
 from job_sequencing import Order
@@ -57,8 +58,13 @@ PRODUCTS = [
 
 
 def _default_data_dir() -> Path:
-    """Return the package's ``data/`` directory path."""
-    return Path(__file__).resolve().parent / "data"
+    """Return the package's ``data/`` directory path (exe-safe when frozen)."""
+    base = (
+        Path(sys.executable).resolve().parent
+        if getattr(sys, "frozen", False)
+        else Path(__file__).resolve().parent
+    )
+    return base / "data"
 
 
 def generate_orders(

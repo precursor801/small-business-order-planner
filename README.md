@@ -23,9 +23,19 @@ python tests.py
 python main.py --demo
 python main.py --interactive
 python benchmark.py
+python app_launcher.py
 ```
 
+## Building a Standalone Windows `.exe`
+Install PyInstaller and build `dist/SmallBusinessOrderPlanner.exe`:
+```bash
+pip install pyinstaller
+python -m PyInstaller --onefile --console --clean --noconfirm --name SmallBusinessOrderPlanner --exclude-module tkinter --exclude-module PyQt5 --exclude-module PyQt6 --exclude-module PySide2 --exclude-module PySide6 --exclude-module IPython --exclude-module pytest app_launcher.py
+```
+Double-click `SmallBusinessOrderPlanner.exe` for the interactive menu, or pass `--demo`, `--interactive`, `--benchmark`, or `--test`. When frozen, `data/` and `outputs/` are written beside the executable.
+
 ## Directory Structure
+- `app_launcher.py` — Console menu launcher & PyInstaller entry point (`--demo`, `--interactive`, `--benchmark`, `--test`).
 - `data_generator.py` — Deterministic synthetic CSV dataset generator (`seed=42`).
 - `job_sequencing.py` — `Order` dataclass and greedy `schedule_orders()`.
 - `binomial_dp.py` — `binomial_naive`, `binomial_dp_2d`, `binomial_dp_1d`, `delivery_probability`, `backup_worker_analysis`.

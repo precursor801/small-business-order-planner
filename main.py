@@ -13,6 +13,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -25,7 +26,11 @@ from data_generator import (
 )
 from job_sequencing import Order, schedule_orders
 
-BASE_DIR = Path(__file__).resolve().parent
+BASE_DIR = (
+    Path(sys.executable).resolve().parent
+    if getattr(sys, "frozen", False)
+    else Path(__file__).resolve().parent
+)
 DEMO_CSV = BASE_DIR / "data" / "demo_orders.csv"
 DEMO_SNAPSHOT = BASE_DIR / "outputs" / "demo_run.txt"
 
